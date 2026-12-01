@@ -1,6 +1,10 @@
-DevOps Capstone Project – Account Microservice
+
+# DevOps Capstone Project – Account Microservice
+
+![Build Status](https://github.com/Apurv-Jankar/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
 
 IBM DevOps and Software Engineering Professional Certificate
+
 
 This repository contains my implementation of the DevOps Capstone Project, completed as part of the IBM DevOps and Software Engineering Professional Certificate.
 
