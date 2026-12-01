@@ -154,4 +154,34 @@ class TestAccountService(TestCase):
         """It should return 404 for an account that doesn't exist"""
         response = self.client.get(f"{BASE_URL}/0")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+    
+    
+    def test_list_all_accounts(self):
+        """It should List all Accounts"""
+        # Create three accounts
+        accounts = self._create_accounts(3)
+
+        # List all accounts
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        data = response.get_json()
+        self.assertEqual(len(data), 3)
+
+        # Verify that all created accounts are present
+        for account in accounts:
+            found = [
+                item for item in data
+                if item["id"] == account.id
+            ]
+            self.assertEqual(len(found), 1)
+
+    def test_list_all_accounts_empty(self):
+        """It should return an empty list when no accounts exist"""
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.get_json(), [])
+
 
