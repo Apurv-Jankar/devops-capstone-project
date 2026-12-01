@@ -184,4 +184,54 @@ class TestAccountService(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.get_json(), [])
 
+    
+    def test_update_an_account(self):
+        """It should Update an Account"""
+        # Create an account
+        account = AccountFactory()
+        response = self.client.post(
+            BASE_URL,
+            json=account.serialize(),
+            content_type="application/json"
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
 
+        new_account = response.get_json()
+        account_id = new_account["id"]
+
+        # Update the account
+        account_data = account.serialize()
+        account_data["name"] = "Updated Name"
+        account_data["email"] = "updated@example.com"
+        account_data["phone_number"] = "555-9999"
+
+        response = self.client.put(
+            f"{BASE_URL}/{account_id}",
+            json=account_data,
+            content_type="application/json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        data = response.get_json()
+        self.assertEqual(data["id"], account_id)
+        self.assertEqual(data["name"], "Updated Name")
+        self.assertEqual(data["email"], "updated@example.com")
+        self.assertEqual(data["phone_number"], "555-9999")
+
+    def test_update_account_not_found(self):
+        """It should return 404 when updating an account that doesn't exist"""
+        account_data = {
+            "name": "Updated Name",
+            "email": "updated@example.com",
+            "address": "123 Main Street",
+            "phone_number": "555-9999"
+        }
+
+        response = self.client.put(
+            f"{BASE_URL}/0",
+            json=account_data,
+            content_type="application/json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
