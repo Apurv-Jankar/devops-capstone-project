@@ -1,133 +1,196 @@
-# DevOps Capstone Template
+DevOps Capstone Project – Account Microservice
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python 3.9](https://img.shields.io/badge/Python-3.9-green.svg)](https://shields.io/)
+IBM DevOps and Software Engineering Professional Certificate
 
-This repository contains the starter code for the project in [**IBM-CD0285EN-SkillsNetwork DevOps Capstone Project**](https://www.coursera.org/learn/devops-capstone-project?specialization=devops-and-software-engineering) which is part of the [**IBM DevOps and Software Engineering Professional Certificate**](https://www.coursera.org/professional-certificates/devops-and-software-engineering)
+This repository contains my implementation of the DevOps Capstone Project, completed as part of the IBM DevOps and Software Engineering Professional Certificate.
 
-## Usage
+The project focuses on developing and testing a RESTful microservice for managing customer account information. It also provides practical experience with software development, database integration, automated testing, containerization, and DevOps practices.
 
-You should use this template to start your DevOps Capstone project. It contains all of the code that you will need to get started.
+Project Overview
 
-Do Not fork this code! It is meant to be used by pressing the  <span style=color:white;background:green>**Use this Template**</span> button in GitHub. This will copy the code to your own repository with no connection back to the original repository like a fork would. This is what you want.
+The main objective of this project is to build an Account Management microservice using Python and Flask, with PostgreSQL as the database.
 
-## Development Environment
+The application provides REST API operations to create, retrieve, update, delete, and list customer account records.
 
-These labs are designed to be executed in the IBM Developer Skills Network Cloud IDE with OpenShift. Please use the links provided in the Coursera Capstone project to access the lab environment.
+Throughout this project, I applied Test-Driven Development (TDD) principles and worked with tools and practices used in modern DevOps environments.
 
-Once you are in the lab environment, you can initialize it with `bin/setup.sh` by sourcing it. (*Note: DO NOT run this program as a bash script. It sets environment variable and so must be sourced*):
+Technologies Used
+Python – Application development
+Flask – REST API development
+PostgreSQL – Database management
+SQLAlchemy – Database integration and ORM
+Docker – Containerization and database environment
+Kubernetes – Container orchestration
+Tekton – CI/CD pipeline tooling
+Pytest – Automated testing
+Git & GitHub – Version control and source code management
+Key Features
+Create new customer accounts.
+Retrieve account information.
+Update existing account details.
+Delete customer accounts.
+List all available accounts.
+Store account information using PostgreSQL.
+Handle API requests and responses using Flask.
+Test application functionality using automated tests.
+Follow Test-Driven Development practices.
+Work with containerized development environments.
+Project Structure
+text
+devops-capstone-project/
+│
+├── service/
+│   ├── common/
+│   ├── config.py
+│   ├── models.py
+│   └── routes.py
+│
+├── tests/
+│   ├── factories.py
+│   ├── test_cli_commands.py
+│   ├── test_models.py
+│   └── test_routes.py
+│
+├── deploy/
+├── tekton/
+├── bin/
+│
+├── .devcontainer/
+├── Makefile
+├── requirements.txt
+├── setup.cfg
+├── LICENSE
+└── README.md
 
-```bash
+Account Data Model
+
+The application uses an Account model to store customer information.
+
+Field	Data Type	Description
+id	Integer	Unique account identifier
+name	String	Customer name
+email	String	Customer email address
+address	String	Customer address
+phone_number	String	Customer phone number (optional)
+date_joined	Date	Account registration date
+REST API Operations
+
+The microservice supports the following account management operations:
+
+HTTP Method	Operation	Description
+POST	Create	Creates a new account
+GET	Read	Retrieves account information
+GET	List	Retrieves all accounts
+PUT	Update	Updates an existing account
+DELETE	Delete	Removes an account
+
+The exact API endpoint paths and request formats are defined in service/routes.py.
+
+Development Environment Setup
+
+The project was designed to work with the IBM Skills Network Cloud IDE environment.
+
+1. Clone the repository
+bash
+git clone https://github.com/Apurv-Jankar/devops-capstone-project.git
+
+cd devops-capstone-project
+
+2. Initialize the development environment
+
+Source the setup script:
+
+bash
 source bin/setup.sh
-```
 
-This will install Python 3.9, make it the default, modify the bash prompt, create a Python virtual environment and activate it.
 
-After sourcing it you prompt should look like this:
+This prepares the Python development environment and activates the virtual environment.
 
-```bash
-(venv) theia:project$
-```
+3. Install dependencies
 
-## Useful commands
+If dependencies need to be installed separately, run:
 
-Under normal circumstances you should not have to run these commands. They are performed automatically at setup but may be useful when things go wrong:
-
-### Activate the Python 3.9 virtual environment
-
-You can activate the Python 3.9 environment with:
-
-```bash
-source ~/venv/bin/activate
-```
-
-### Installing Python dependencies
-
-These dependencies are installed as part of the setup process but should you need to install them again, first make sure that the Python 3.9 virtual environment is activated and then use the `make install` command:
-
-```bash
+bash
 make install
-```
 
-### Starting the Postgres Docker container
+4. Start the PostgreSQL database
 
-The labs use Postgres running in a Docker container. If for some reason the service is not available you can start it with:
+Start the PostgreSQL Docker container using:
 
-```bash
+bash
 make db
-```
 
-You can use the `docker ps` command to make sure that postgres is up and running.
 
-## Project layout
+Verify that the container is running:
 
-The code for the microservice is contained in the `service` package. All of the test are in the `tests` folder. The code follows the **Model-View-Controller** pattern with all of the database code and business logic in the model (`models.py`), and all of the RESTful routing on the controller (`routes.py`).
+bash
+docker ps
 
-```text
-├── service         <- microservice package
-│   ├── common/     <- common log and error handlers
-│   ├── config.py   <- Flask configuration object
-│   ├── models.py   <- code for the persistent model
-│   └── routes.py   <- code for the REST API routes
-├── setup.cfg       <- tools setup config
-└── tests                       <- folder for all of the tests
-    ├── factories.py            <- test factories
-    ├── test_cli_commands.py    <- CLI tests
-    ├── test_models.py          <- model unit tests
-    └── test_routes.py          <- route unit tests
-```
+Testing
 
-## Data Model
+Testing is an important part of this project.
 
-The Account model contains the following fields:
+I used automated tests to verify the functionality of the application, including database models, REST API routes, and CLI commands.
 
-| Name | Type | Optional |
-|------|------|----------|
-| id | Integer| False |
-| name | String(64) | False |
-| email | String(64) | False |
-| address | String(256) | False |
-| phone_number | String(32) | True |
-| date_joined | Date | False |
+The project follows Test-Driven Development (TDD), where tests are written to validate expected behavior before implementing the corresponding functionality.
 
-## Your Task
+The testing objective for this capstone is to maintain at least 95% code coverage.
 
-Complete this microservice by implementing REST API's for `READ`, `UPDATE`, `DELETE`, and `LIST` while maintaining **95%** code coverage. In true **Test Driven Development** fashion, first write tests for the code you "wish you had", and then write the code to make them pass.
+To execute the test suite, use:
 
-## Local Kubernetes Development
+bash
+nosetests
 
-This repo can also be used for local Kubernetes development. It is not advised that you run these commands in the Cloud IDE environment. The purpose of these commands are to simulate the Cloud IDE environment locally on your computer. 
+Kubernetes and CI/CD Development
 
-At a minimum, you will need [Docker Desktop](https://www.docker.com/products/docker-desktop) installed on your computer. For the full development environment, you will also need [Visual Studio Code](https://code.visualstudio.com) with the [Remote Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension from the Visual Studio Marketplace. All of these can be installed manually by clicking on the links above or you can use a package manager like **Homebrew** on Mac of **Chocolatey** on Windows.
+The repository also provides configuration and tooling for local Kubernetes and Tekton development.
 
-Please only use these commands for working stand-alone on your own computer with the VSCode Remote Container environment provided.
+The following commands are available for setting up the local development environment:
 
-1. Bring up a local K3D Kubernetes cluster
+1. Create a local Kubernetes cluster
 
-    ```bash
-    $ make cluster
-    ```
+bash
+make cluster
+
 
 2. Install Tekton
 
-    ```bash
-    $ make tekton
-    ```
+bash
+make tekton
 
-3. Install the ClusterTasks that the Cloud IDE has
 
-    ```bash
-    $ make clustertasks
-    ```
+3. Install the required ClusterTasks
 
-You can now perform Tekton development locally, just like in the Cloud IDE lab environment.
+bash
+make clustertasks
 
-## Author
 
-[John Rofrano](https://www.coursera.org/instructor/johnrofrano), Senior Technical Staff Member, DevOps Champion, @ IBM Research, and Instructor @ Coursera
+These commands are intended for the supported local development environment and help provide a foundation for working with Kubernetes and Tekton.
 
-## License
+Learning Outcomes
 
-Licensed under the Apache License. See [LICENSE](LICENSE)
+Through this project, I gained practical experience in:
 
-## <h3 align="center"> © IBM Corporation 2022. All rights reserved. <h3/>
+Building RESTful APIs using Python and Flask.
+Working with relational databases and PostgreSQL.
+Implementing CRUD operations in a microservice.
+Writing and executing automated unit tests.
+Applying Test-Driven Development principles.
+Working with Docker and containerized applications.
+Understanding Kubernetes and CI/CD concepts.
+Managing source code using Git and GitHub.
+Author
+
+Apurv Jankar
+
+GitHub: @Apurv-Jankar
+
+Acknowledgements
+
+I would like to thank IBM and the Skills Network team for providing the learning resources and project guidance through the IBM DevOps and Software Engineering Professional Certificate.
+
+This project is part of the DevOps Capstone assignment.
+
+License
+
+This project is licensed under the Apache License 2.0. See the LICENSE file for details.
