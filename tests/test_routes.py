@@ -99,7 +99,7 @@ class TestAccountService(TestCase):
             response.headers.get("Referrer-Policy"),
             "strict-origin-when-cross-origin"
         )
-    
+
     def test_cors_headers(self):
         """It should return the CORS headers"""
         response = self.client.get("/", environ_overrides=HTTPS_ENVIRON)
@@ -150,9 +150,9 @@ class TestAccountService(TestCase):
             json=account.serialize(),
             content_type="test/html"
         )
-        self.assertEqual(response.status_code, status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
+        self.assertEqual(response.status_code,
+                         status.HTTP_415_UNSUPPORTED_MEDIA_TYPE)
 
-    
     def test_read_an_account(self):
         """It should Read an Account"""
         # Create an account first
@@ -183,8 +183,7 @@ class TestAccountService(TestCase):
         """It should return 404 for an account that doesn't exist"""
         response = self.client.get(f"{BASE_URL}/0")
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
-    
-    
+
     def test_list_all_accounts(self):
         """It should List all Accounts"""
         # Create three accounts
@@ -213,7 +212,6 @@ class TestAccountService(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.get_json(), [])
 
-    
     def test_update_an_account(self):
         """It should Update an Account"""
         # Create an account
@@ -265,7 +263,6 @@ class TestAccountService(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
-    
     def test_delete_an_account(self):
         """It should Delete an Account"""
         # Create an account
@@ -295,4 +292,3 @@ class TestAccountService(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(response.data, b"")
-
